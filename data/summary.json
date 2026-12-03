@@ -1,0 +1,45 @@
+{
+  "split": "batch",
+  "reverified_at": "2026-12-03T05:13:59.910Z",
+  "source_file": "data/batch_raw.jsonl",
+  "reverified_file": "data/batch_reverified.jsonl",
+  "matched_previous_verdicts": "180/180",
+  "model": "qwen2.5:3b",
+  "difficulty": "standard",
+  "seed_range": [
+    0,
+    29
+  ],
+  "rollouts_per_task": 6,
+  "temperature": 1.05,
+  "top_p": 0.95,
+  "verifier_version": "cart-verifier-v2",
+  "num_tasks": 30,
+  "total_runs": 180,
+  "graded_runs": 180,
+  "pass_count": 66,
+  "fail_count": 114,
+  "error_count": 0,
+  "pass_rate_over_graded": 0.3667,
+  "pass_rate_over_total": 0.3667,
+  "unique_pass_carts": 21,
+  "tasks_with_at_least_one_pass": 15,
+  "tasks_mixed_pass_and_fail": 8,
+  "tasks_all_pass": 7,
+  "tasks_all_fail": 15,
+  "fail_reasons": {
+    "MISSING_REQUIRED_CATEGORY": 66,
+    "OVER_BUDGET": 84,
+    "OUT_OF_STOCK_ITEM": 7,
+    "INSUFFICIENT_VEGETARIAN": 9
+  },
+  "error_reasons": {},
+  "avg_latency_ms": 264,
+  "p50_latency_ms": 234,
+  "exports": {
+    "pass_exported": 66,
+    "pass_deduped_exported": 21,
+    "fail_exported": 114,
+    "dpo_pairs_exported": 8
+  }
+}

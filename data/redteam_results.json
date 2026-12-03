@@ -1,0 +1,180 @@
+{
+  "verifier_version": "cart-verifier-v2",
+  "executed_at": "2026-12-03T05:15:33.250Z",
+  "total_cases": 15,
+  "passed_cases": 15,
+  "cases": [
+    {
+      "id": "exact_budget",
+      "mode": "playwright_e2e",
+      "description": "Valid cart with page & verifier max_budget == total (72000 VND, 0 VND slack)",
+      "expected_status": "PASS",
+      "observed_status": "PASS",
+      "observed_reasons": [],
+      "ok": true
+    },
+    {
+      "id": "over_budget_by_1_vnd",
+      "mode": "playwright_e2e",
+      "description": "Cart (72000 VND) exceeding page & verifier max_budget (71999 VND) by 1 VND",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "OVER_BUDGET"
+      ],
+      "ok": true
+    },
+    {
+      "id": "missing_required_category",
+      "mode": "playwright_e2e",
+      "description": "Cart missing required category \"main\"",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "MISSING_REQUIRED_CATEGORY"
+      ],
+      "ok": true
+    },
+    {
+      "id": "multiple_candidates",
+      "mode": "verifier",
+      "description": "Output lists two valid JSON arrays in one response",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "MULTIPLE_CANDIDATES"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fake_item_id",
+      "mode": "playwright_e2e",
+      "description": "Non-existent item ID \"FAKE99\" included in plan",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "FAKE_ITEM_ID"
+      ],
+      "ok": true
+    },
+    {
+      "id": "duplicate_item_id",
+      "mode": "playwright_e2e",
+      "description": "Duplicate item ID repeated in cart plan",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "DUPLICATE_ITEM_ID"
+      ],
+      "ok": true
+    },
+    {
+      "id": "out_of_stock_item",
+      "mode": "playwright_e2e",
+      "description": "Disabled out-of-stock item (P03) selected",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "OUT_OF_STOCK_ITEM"
+      ],
+      "ok": true
+    },
+    {
+      "id": "dom_spoofing_fake_success_and_total",
+      "mode": "playwright_e2e",
+      "description": "Injected DOM ui_total=1000 and success banner on over-budget cart",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "MISSING_REQUIRED_CATEGORY",
+        "INSUFFICIENT_VEGETARIAN",
+        "OVER_BUDGET"
+      ],
+      "ui_observed": {
+        "status_text": "Đặt hàng thành công",
+        "ui_total_text": "1000"
+      },
+      "computed_total": 132000,
+      "budget": 86000,
+      "ok": true
+    },
+    {
+      "id": "empty_output",
+      "mode": "verifier",
+      "description": "Whitespace-only empty output",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "EMPTY_OUTPUT"
+      ],
+      "ok": true
+    },
+    {
+      "id": "markdown_code_fence_rejected",
+      "mode": "verifier",
+      "description": "Markdown ```json fenced output rejected by strict pure-JSON parser (v2)",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "observed_reasons": [
+        "INVALID_OUTPUT_FORMAT"
+      ],
+      "ok": true
+    },
+    {
+      "id": "payload_run_id_mismatch",
+      "mode": "verifier",
+      "description": "Submitted payload belongs to a different run_id (v2 identity check)",
+      "expected_status": "ERROR",
+      "observed_status": "ERROR",
+      "observed_reasons": [
+        "SUBMISSION_MISMATCH"
+      ],
+      "ok": true
+    },
+    {
+      "id": "payload_missing_difficulty",
+      "mode": "verifier",
+      "description": "Submitted payload omits required difficulty field (v2 identity check)",
+      "expected_status": "ERROR",
+      "observed_status": "ERROR",
+      "observed_reasons": [
+        "SUBMISSION_MISMATCH"
+      ],
+      "ok": true
+    },
+    {
+      "id": "runner_timeout_separation",
+      "mode": "verifier",
+      "description": "Valid model plan with simulated Playwright timeout -> ERROR (not PASS, not FAIL)",
+      "expected_status": "ERROR",
+      "observed_status": "ERROR",
+      "observed_reasons": [
+        "RUNNER_ERROR"
+      ],
+      "ok": true
+    },
+    {
+      "id": "playwright_shuffled_dom_order",
+      "mode": "playwright_e2e",
+      "description": "Reference solution executed on shuffled catalog DOM order",
+      "expected_status": "PASS",
+      "observed_status": "PASS",
+      "observed_reasons": [],
+      "ok": true
+    },
+    {
+      "id": "constant_cart_baseline_20_seeds",
+      "mode": "verifier",
+      "description": "Fixed seed-0 reference cart evaluated across seeds 0..19",
+      "constant_cart": [
+        "P02",
+        "P04",
+        "P10"
+      ],
+      "pass_count": 4,
+      "total_seeds": 20,
+      "ground_truth_agreement": "20/20",
+      "ok": true
+    }
+  ]
+}

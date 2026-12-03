@@ -1,0 +1,40 @@
+{
+  "split": "pilot",
+  "model": "qwen2.5:3b",
+  "difficulty": "standard",
+  "seed_range": [
+    100,
+    103
+  ],
+  "rollouts_per_task": 3,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "generated_at": "2026-12-03T04:39:37.974Z",
+  "verifier_version": "cart-verifier-v1",
+  "num_tasks": 4,
+  "total_runs": 12,
+  "graded_runs": 12,
+  "pass_count": 0,
+  "fail_count": 12,
+  "error_count": 0,
+  "pass_rate_over_graded": 0,
+  "pass_rate_over_total": 0,
+  "unique_pass_carts": 0,
+  "tasks_with_at_least_one_pass": 0,
+  "tasks_mixed_pass_and_fail": 0,
+  "tasks_all_pass": 0,
+  "tasks_all_fail": 4,
+  "fail_reasons": {
+    "MISSING_REQUIRED_CATEGORY": 4,
+    "OVER_BUDGET": 12
+  },
+  "error_reasons": {},
+  "avg_latency_ms": 427,
+  "p50_latency_ms": 330,
+  "exports": {
+    "pass_exported": 0,
+    "pass_deduped_exported": 0,
+    "fail_exported": 12,
+    "dpo_pairs_exported": 0
+  }
+}
