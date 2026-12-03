@@ -31,6 +31,7 @@ npm test            # 8 suites: determinism 0-49, Playwright E2E, red-team, API 
 npm run redteam     # xuất lại data/redteam_results.json (15 ca)
 npm run reverify    # chấm lại offline data/batch_raw.jsonl -> data/batch_reverified.jsonl (không ghi đè file gốc)
 npm run report      # in lại thống kê từ bản tái chấm v2 (data/batch_reverified.jsonl)
+npm run ui          # mở giao diện giỏ hàng local tại http://127.0.0.1:3019/task/0 để tương tác trực tiếp
 
 # Sinh batch mới (cần Ollama đã pull qwen2.5:3b; mở 2 terminal riêng):
 # Terminal 1: ollama serve

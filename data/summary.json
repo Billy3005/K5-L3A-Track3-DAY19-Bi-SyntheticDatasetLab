@@ -1,6 +1,6 @@
 {
   "split": "batch",
-  "reverified_at": "2026-12-03T05:13:59.910Z",
+  "reverified_at": "2026-12-03T15:33:49.557Z",
   "source_file": "data/batch_raw.jsonl",
   "reverified_file": "data/batch_reverified.jsonl",
   "matched_previous_verdicts": "180/180",

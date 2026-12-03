@@ -36,7 +36,7 @@ Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi ti�
 ### Phần việc phụ trách
 
 Phụ trách toàn bộ Phần 1 (Environment & Verifier) và Phần 2 (sinh, chấm, lọc Dataset & README) do nhóm làm 1 người:
-- Phần 1 (Environment & Verifier): `src/prng.js`, `src/tasks.js`, `src/webapp.js`, `src/runner.js`, `src/verifier.js`, `src/redteam_audit.js`, `tests/verifier.test.js`.
+- Phần 1 (Environment & Verifier): `src/prng.js`, `src/tasks.js`, `src/webapp.js`, `src/serve_ui.js`, `src/runner.js`, `src/verifier.js`, `src/redteam_audit.js`, `tests/verifier.test.js`.
 - Phần 2 (Pipeline, Dataset & README): `src/ollama.js`, `src/pipeline.js`, `data/*`, `README.md`, `package.json`.
 
 ### Đóng góp cụ thể
@@ -54,4 +54,5 @@ Phụ trách toàn bộ Phần 1 (Environment & Verifier) và Phần 2 (sinh, ch
   - `npm run redteam` → xuất lại `data/redteam_results.json` (15/15 ca đúng kỳ vọng).
   - `npm run reverify` → chấm lại `data/batch_raw.jsonl` sang `data/batch_reverified.jsonl` khớp **180/180** dưới `cart-verifier-v2` (không ghi đè file gốc).
   - `npm run report` → in lại thống kê từ bản v2 (`180` lượt, `66` PASS, `21` dedupe, `114` FAIL, `0` ERROR).
+  - `npm run ui` → mở giao diện web giỏ hàng local tại `http://127.0.0.1:3019/task/0` (chuyển đề, đổi mức độ `standard`/`hard`, đảo DOM và theo dõi ràng buộc trực tiếp; verifier vẫn tính độc lập từ danh mục gốc).
 - **Phần chưa chạy / giới hạn (đồng bộ với `README.md`):** Chưa làm vòng lặp multi-turn tự sửa sau khi gặp nút `disabled`; chỉ chấm kết quả & tính toàn vẹn thao tác (không chấm CoT trung gian); chế độ `standard` chưa giới hạn `max_per_category` nên có lối tắt chọn `1 main + 2 drink` đều chay (chế độ `hard` đã có `max_per_category: 1`); 15/30 task vẫn toàn `FAIL` ở `k=6` dù 100% có lời giải tham chiếu; `data/pilot_v1_raw.jsonl` là log lịch sử tiền hiệu chỉnh bị `reverify` cố ý từ chối bằng `TASK_SPEC_MISMATCH`.

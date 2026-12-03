@@ -11,7 +11,8 @@
     "batch": "node src/pipeline.js batch",
     "reverify": "node src/pipeline.js reverify",
     "report": "node src/pipeline.js report",
-    "redteam": "node src/redteam_audit.js"
+    "redteam": "node src/redteam_audit.js",
+    "ui": "node src/serve_ui.js"
   },
   "dependencies": {
     "playwright-core": "1.59.1"
